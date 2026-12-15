@@ -4,7 +4,7 @@ import androidx.annotation.DrawableRes
 import ru.netology.nmedia.R
 
 data class Post(
-    val id: Long,
+    val id: Long = 0,
     val author: String,
     @DrawableRes val authorAvatar: Int = R.drawable.post_avatar_drawable,
     val published: String,
