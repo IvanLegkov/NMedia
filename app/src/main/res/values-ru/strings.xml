@@ -4,9 +4,6 @@
     <string name="nmedia">НМедиа!</string>
     <string name="description_post_author_avatar">Аватар владельца поста</string>
     <string name="description_post_menu">Меню поста</string>
-    <string name="description_like_icon">Иконка счётчика лайков</string>
-    <string name="description_repost_icon">Иконка счётчика репостов</string>
-    <string name="description_view_icon">Иконка счётчика просмотров</string>
     <string name="popup_remove">Удалить</string>
     <string name="popup_edit">Изменить</string>
     <string name="post_text">Текст поста</string>
@@ -15,4 +12,7 @@
     <string name="edit_icon">Иконка редактирования</string>
     <string name="edit_header">Редактирование сообщения</string>
     <string name="cancel_edit_button">Кнопка отмены редактирования</string>
+    <string name="description_like">Кнопка лайка со счётчиком лайков</string>
+    <string name="description_repost">Кнопка репоста со счётчиком репостов</string>
+    <string name="description_views">Иконка просмотров со счётчиком просмотров</string>
 </resources>
