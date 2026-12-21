@@ -15,4 +15,6 @@
     <string name="description_like">Кнопка лайка со счётчиком лайков</string>
     <string name="description_repost">Кнопка репоста со счётчиком репостов</string>
     <string name="description_views">Иконка просмотров со счётчиком просмотров</string>
+    <string name="chooser_share_post">Поделиться постом</string>
+    <string name="description_add_new_post">Добавить новый пост</string>
 </resources>
