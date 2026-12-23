@@ -47,14 +47,12 @@ class PostViewHolder(
             avatar.setImageResource(post.authorAvatar)
             published.text = post.published
             content.text = post.content
-            likeCount.text = countDelim(post.likes)
-            repostsCount.text = countDelim(post.reposts)
-            viewCount.text = countDelim(post.views)
-            likeIcon.setImageResource(
-                if (post.likedByMe) R.drawable.liked else R.drawable.likes
-            )
+            likeIcon.text = countDelim(post.likes)
+            repostIcon.text = countDelim(post.reposts)
+            viewsIcon.text = countDelim(post.views)
+            likeIcon.isChecked = post.likedByMe
             likeIcon.setOnClickListener { onInteractionListener.onLike(post) }
-            repostsIcon.setOnClickListener { onInteractionListener.onRepost(post) }
+            repostIcon.setOnClickListener { onInteractionListener.onRepost(post) }
             menu.setOnClickListener {
                 PopupMenu(it.context, it).apply {
                     inflate(R.menu.options_post)
