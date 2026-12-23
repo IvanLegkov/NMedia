@@ -1,5 +1,6 @@
 package ru.netology.nmedia.activity
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -48,6 +49,14 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onRepost(post: Post) {
+                val intent = Intent().apply {
+                    action = Intent.ACTION_SEND
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, post.content)
+                }
+                val chooser = Intent.createChooser(intent, getString(R.string.chooser_share_post))
+                startActivity(chooser)
+
                 viewModel.repostById(post.id)
             }
 
@@ -64,7 +73,11 @@ class MainActivity : AppCompatActivity() {
         }
         viewModel.edited.observe(this) { post ->
             if (post.id != 0L) {
-                binding.content.setText(post.content)
+                with (binding.content) {
+                    setText(post.content)
+                    setSelection(text?.length ?: 0)
+                    requestFocus()
+                }
                 binding.editContent.text = post.content
                 binding.editGroup.visibility = View.VISIBLE
                 AndroidUtils.showKeyboard(binding.content)
