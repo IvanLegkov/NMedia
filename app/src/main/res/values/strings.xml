@@ -15,4 +15,5 @@
     <string name="description_repost">Repost button with reposts counter</string>
     <string name="description_views">Views icon with views counter</string>
     <string name="chooser_share_post">Share post</string>
+    <string name="description_add_new_post">Add new post</string>
 </resources>

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.launch
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -32,16 +33,15 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        val addPostLauncher = registerForActivityResult(EditPostResultContract) { result ->
+            result ?: return@registerForActivityResult
+            viewModel.save(result)
+        }
+
         val adapter = PostsAdapter(object : OnInteractionListener {
             override fun onEdit(post: Post) {
                 viewModel.edit(post)
-                binding.cancelEdit.setOnClickListener {
-                    viewModel.save(content = post.content)
-                    binding.editGroup.visibility = View.GONE
-                    AndroidUtils.hideKeyboard(it)
-                    binding.content.setText("")
-                    binding.content.clearFocus()
-                }
+                addPostLauncher.launch(post.content)
             }
 
             override fun onRemove(post: Post) {
@@ -71,33 +71,9 @@ class MainActivity : AppCompatActivity() {
                 if (newPost) { binding.list.smoothScrollToPosition(0) }
             }
         }
-        viewModel.edited.observe(this) { post ->
-            if (post.id != 0L) {
-                with (binding.content) {
-                    setText(post.content)
-                    setSelection(text?.length ?: 0)
-                    requestFocus()
-                }
-                binding.editContent.text = post.content
-                binding.editGroup.visibility = View.VISIBLE
-                AndroidUtils.showKeyboard(binding.content)
-            }
-        }
-        binding.save.setOnClickListener {
-            val text = binding.content.text.toString()
-            if (text.isNullOrBlank()) {
-                Toast.makeText(
-                    this,
-                    R.string.error_empty_content,
-                    Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-            viewModel.save(text.toString())
 
-            binding.editGroup.visibility = View.GONE
-            AndroidUtils.hideKeyboard(it)
-            binding.content.setText("")
-            binding.content.clearFocus()
+        binding.newPost.setOnClickListener {
+            addPostLauncher.launch(null)
         }
     }
 }
