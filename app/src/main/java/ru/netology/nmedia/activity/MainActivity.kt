@@ -1,5 +1,6 @@
 package ru.netology.nmedia.activity
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -10,6 +11,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.snackbar.Snackbar
 import ru.netology.nmedia.R
 import ru.netology.nmedia.adapter.OnInteractionListener
 import ru.netology.nmedia.adapter.PostsAdapter
@@ -71,6 +73,27 @@ class MainActivity : AppCompatActivity() {
                 if (newPost) { binding.list.smoothScrollToPosition(0) }
             }
         }
+
+
+        if (savedInstanceState == null) { // строка предложена ИИ для решения бага с поворотом экрана :(
+            intent?.let {
+            if (it.action != Intent.ACTION_SEND) {
+                return@let
+            }
+            val sharedText = it.getStringExtra(Intent.EXTRA_TEXT)
+            if (sharedText.isNullOrBlank()) {
+                Snackbar.make(binding.root, R.string.error_empty_content, Snackbar.LENGTH_INDEFINITE)
+                    .setAction(android.R.string.ok) {
+                        finish()
+                    }
+                    .show()
+                return@let
+            }
+            it.action = null // строка предложена ИИ для решения бага с поворотом экрана :(
+            it.removeExtra(Intent.EXTRA_TEXT) // строка предложена ИИ для решения бага с поворотом экрана :(
+            addPostLauncher.launch(sharedText)}
+        }
+
 
         binding.newPost.setOnClickListener {
             addPostLauncher.launch(null)
